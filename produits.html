@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Produits | VARTECH</title>
+    <meta name="description" content="Découvrez la gamme d'automates domotiques VARTECH conçus pour les professionnels.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vartech: {
+                            ink: '#111827',
+                            muted: '#667085',
+                            line: '#e5e7eb',
+                            soft: '#f7f9fc',
+                            blue: '#2563eb',
+                            cyan: '#06b6d4',
+                            green: '#10b981',
+                            amber: '#f59e0b'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                        body: ['"DM Sans"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 20px 60px rgba(0, 0, 0, 0.08)',
+                        card: '0 8px 32px rgba(0, 0, 0, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: #f7f9fc;
+        }
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(20px);
+        }
+        .logo-img {
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+        .img-reveal {
+            overflow: hidden;
+        }
+        .img-reveal img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-reveal:hover img {
+            transform: scale(1.04);
+        }
+        .product-tab {
+            transition: all 0.3s ease;
+        }
+        .product-tab.active {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+    </style>
+</head>
+
+<body class="font-body text-gray-800 antialiased" x-data="{ mobileMenu: false, scrolled: false, r8View: 'assembled' }" @scroll.window="scrolled = window.scrollY > 30">
+
+    <!-- ══════════ NAV ══════════ -->
+    <nav class="fixed inset-x-0 top-0 z-50 px-4 py-3 transition-all duration-500" :class="scrolled ? 'nav-scrolled' : 'bg-white shadow-sm'">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="index.html" class="flex items-center" aria-label="Accueil VARTECH">
+                <img src="assets/vartech-logo.jpeg" alt="Logo VARTECH" class="logo-img h-11 w-auto max-w-[160px]">
+            </a>
+
+            <div class="hidden items-center gap-8 text-sm font-medium text-gray-500 md:flex">
+                <a href="index.html#avantages" class="transition hover:text-vartech-ink">Avantages</a>
+                <a href="index.html#expertise" class="transition hover:text-vartech-ink">Expertise</a>
+                <a href="produits.html" class="text-vartech-blue font-bold transition">Produits</a>
+                <a href="index.html#contact" class="transition hover:text-vartech-ink">Contact</a>
+                <a href="https://wa.me/237681792911" class="inline-flex items-center gap-2 rounded-xl bg-vartech-green px-5 py-2.5 font-semibold text-white shadow-lg transition hover:bg-emerald-600 hover:shadow-emerald-500/20">
+                    <i class="fab fa-whatsapp text-lg"></i> WhatsApp
+                </a>
+            </div>
+
+            <button @click="mobileMenu = !mobileMenu" class="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-600 md:hidden" aria-label="Menu">
+                <i class="fas" :class="mobileMenu ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div x-show="mobileMenu" x-transition style="display: none;" class="mx-auto mt-3 max-w-7xl rounded-2xl border border-gray-100 bg-white/95 p-5 shadow-soft backdrop-blur-xl md:hidden">
+            <div class="flex flex-col gap-4 text-sm font-medium text-gray-600">
+                <a href="index.html#avantages" @click="mobileMenu = false" class="hover:text-vartech-ink">Avantages</a>
+                <a href="index.html#expertise" @click="mobileMenu = false" class="hover:text-vartech-ink">Expertise</a>
+                <a href="produits.html" @click="mobileMenu = false" class="text-vartech-blue font-bold">Produits</a>
+                <a href="index.html#contact" @click="mobileMenu = false" class="hover:text-vartech-ink">Contact</a>
+                <a href="https://wa.me/237681792911" class="rounded-xl bg-vartech-green px-5 py-3 text-center font-semibold text-white">
+                    <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════ EN-TÊTE ══════════ -->
+    <header class="bg-white px-6 pb-16 pt-32 text-center border-b border-gray-100">
+        <div class="mx-auto max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-vartech-blue">
+                <i class="fas fa-box-open"></i> Catalogue
+            </span>
+            <h1 class="mt-6 font-heading text-4xl font-bold text-gray-900 md:text-5xl">Tous nos produits</h1>
+            <p class="mt-4 text-lg text-gray-500">
+                Découvrez l'ensemble de notre gamme d'automates domotiques conçus pour les professionnels. 
+                Robustes, évolutifs et pensés pour le terrain.
+            </p>
+        </div>
+    </header>
+
+    <!-- ══════════ LISTE DES PRODUITS ══════════ -->
+    <main class="px-6 py-16 md:py-24">
+        <div class="mx-auto max-w-7xl space-y-16">
+            
+            <!-- ── Produit 1 : MASTER M8 ── -->
+            <div class="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-card">
+                <div class="grid md:grid-cols-[1.1fr_0.9fr]">
+                    <a href="master-m8.html" class="img-reveal block">
+                        <img src="assets/vartech-master-m8.jpeg" alt="VARTECH MASTER M8" class="aspect-[4/3] h-full w-full object-cover">
+                    </a>
+                    <div class="flex flex-col justify-center p-8 md:p-12">
+                        <span class="inline-flex w-fit items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-vartech-blue">
+                            <span class="h-1.5 w-1.5 rounded-full bg-vartech-blue"></span>
+                            Contrôleur principal
+                        </span>
+                        <h2 class="mt-4 font-heading text-2xl font-bold text-gray-900 md:text-3xl">VARTECH MASTER M8</h2>
+                        <p class="mt-4 leading-relaxed text-gray-500">
+                            Automate domotique centralisé : 8 entrées numériques, 8 relais, 2 sorties dimmer, 
+                            RS485, RF, Wi-Fi, Ethernet, Bluetooth et LoRa. Le cerveau de votre installation.
+                        </p>
+                        <ul class="mt-6 space-y-2 text-sm text-gray-500">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> 8 entrées + 8 sorties relais + 2 dimmer</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> Extensible jusqu'à 32E / 32S</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> Compatible Tuya, Matter, Alexa, Google</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> Support sécurité WIEGAND</li>
+                        </ul>
+                        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                            <a href="master-m8.html" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-6 py-3.5 font-heading font-semibold text-white transition hover:bg-black">
+                                Fiche technique <i class="fas fa-arrow-right text-sm"></i>
+                            </a>
+                            <a href="https://wa.me/237681792911" class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3.5 font-heading font-semibold text-gray-700 transition hover:border-vartech-green hover:text-vartech-green">
+                                <i class="fab fa-whatsapp"></i> Demander un devis
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Produit 2 : VARTEC R8 ── -->
+            <div class="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-card">
+                <div class="grid md:grid-cols-[0.9fr_1.1fr]">
+                    <div class="flex flex-col justify-center p-8 md:order-1 md:p-12">
+                        <span class="inline-flex w-fit items-center gap-2 rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-vartech-cyan">
+                            <span class="h-1.5 w-1.5 rounded-full bg-vartech-cyan"></span>
+                            Module d'extension relais
+                        </span>
+                        <h2 class="mt-4 font-heading text-2xl font-bold text-gray-900 md:text-3xl">VARTEC R8</h2>
+                        <p class="mt-4 leading-relaxed text-gray-500">
+                            Module de puissance à 8 relais OMRON détachables, conçu pour fonctionner en duo avec le Master.
+                            Les sorties relais du Master se connectent directement à ses entrées.
+                        </p>
+                        <ul class="mt-6 space-y-2 text-sm text-gray-500">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> 8 relais OMRON détachables — jusqu'à 16A</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> Alimentation 12V</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> 8 interrupteurs auto/manuel</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-vartech-green"></i> Remplacement des relais sans soudure</li>
+                        </ul>
+                        <div class="mt-8">
+                            <a href="https://wa.me/237681792911" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-6 py-3.5 font-heading font-semibold text-white transition hover:bg-black">
+                                <i class="fab fa-whatsapp"></i> Demander les infos
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- R8 images with switcher -->
+                    <div class="relative md:order-2 p-4 md:p-6 flex flex-col gap-4">
+                        <div class="img-reveal flex-1 overflow-hidden rounded-2xl bg-gray-50">
+                            <img x-show="r8View === 'assembled'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" src="assets/vartech-r8.jpeg" alt="VARTEC R8 assemblé" class="aspect-[4/3] w-full object-cover">
+                            <img x-show="r8View === 'open'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" src="assets/vartech-r8-sans-relais.jpeg" alt="VARTEC R8 relais retirés" style="display: none;" class="aspect-[4/3] w-full object-cover">
+                        </div>
+                        <div class="flex gap-3">
+                            <button @click="r8View = 'assembled'" class="product-tab flex-1 rounded-xl border-2 bg-gray-50 p-2 transition" :class="r8View === 'assembled' ? 'active' : 'border-transparent hover:border-gray-200'">
+                                <img src="assets/vartech-r8.jpeg" alt="Vue assemblée" class="aspect-video w-full rounded-lg object-cover">
+                                <p class="mt-2 text-center text-xs font-semibold text-gray-600">Assemblé</p>
+                            </button>
+                            <button @click="r8View = 'open'" class="product-tab flex-1 rounded-xl border-2 bg-gray-50 p-2 transition" :class="r8View === 'open' ? 'active' : 'border-transparent hover:border-gray-200'">
+                                <img src="assets/vartech-r8-sans-relais.jpeg" alt="Relais retirés" class="aspect-video w-full rounded-lg object-cover">
+                                <p class="mt-2 text-center text-xs font-semibold text-gray-600">Relais retirés</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════ DOCUMENTATION GLOBALE ══════════ -->
+            <div class="mt-16 border-t border-gray-200 pt-16 text-center">
+                <h2 class="font-heading text-2xl font-bold text-gray-900 md:text-3xl">Documentation Technique</h2>
+                <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-500">
+                    Retrouvez toutes les spécifications détaillées de nos équipements, schémas de câblage et manuels d'utilisation.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <a href="VARTECH_MASTER_Fiche_Technique.pdf" target="_blank" download class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-700 hover:-translate-y-1 hover:shadow-blue-500/40">
+                        <i class="fas fa-file-pdf"></i> Télécharger la fiche technique globale
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ══════════ PIED DE PAGE ══════════ -->
+    <footer class="border-t border-gray-100 bg-white px-6 py-10">
+        <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row md:items-center">
+            <img src="assets/vartech-logo.jpeg" alt="Logo VARTECH" class="logo-img h-10 w-auto max-w-[160px]">
+            <div class="flex flex-wrap gap-6 text-sm font-medium text-gray-400">
+                <a href="index.html#avantages" class="transition hover:text-gray-700">Avantages</a>
+                <a href="index.html#expertise" class="transition hover:text-gray-700">Expertise</a>
+                <a href="produits.html" class="transition hover:text-gray-700">Produits</a>
+                <a href="index.html#contact" class="transition hover:text-gray-700">Contact</a>
+            </div>
+            <p class="text-sm text-gray-400">&copy; 2026 VARTECH. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
